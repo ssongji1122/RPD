@@ -25,6 +25,7 @@
   --c-line:      #E5E1D8;   /* borders, hr, dividers */
   --c-accent:    #B85C38;   /* warm rust — links + CTAs ONLY */
   --c-accent-text: #A8502D; /* 링크·소형 텍스트 전용 액센트 (bg 5.04:1, bg-2 4.54:1) — 그래픽·보더·포커스링은 --c-accent 유지 */
+  --c-btn-line:  #475B4F;   /* 버튼 테두리 전용 — studio.soluta 모스 (2026-12-01 대표 결정) */
 
   /* Status (paper-toned, low-saturation) */
   --c-success:   #5C7A3E;
@@ -96,6 +97,11 @@
   --r-none:  0;
   --r-sm:    2px;     /* inputs, badges */
   --r-md:    4px;     /* buttons */
+  --r-btn:   4px;     /* 누르는 요소. studio.soluta button.md 「형태」와 같은 값 */
+  --tap-min: 32px;    /* 버튼의 보이는 높이 */
+  --tap-target: 44px; /* 손가락으로 누르는 영역 */
+  --btn-pad-inline: 20px; /* 버튼 좌우 여백 */
+  --fs-btn: var(--fs-base); /* 버튼 라벨은 본문과 같은 크기 */
   --r-lg:    8px;     /* cards */
   --r-pill:  9999px;
   --r-circle: 50%;
@@ -163,6 +169,7 @@
     --c-line:      #2E2D29;
     --c-accent:    #D87A56;   /* lifted for AA on dark bg */
     --c-accent-text: #D87A56; /* 다크 bg 5.78:1, 기존 다크 액센트와 동일값 */
+    --c-btn-line:  #BEC9C1;   /* 다크 바탕의 모스 */
 
     --c-success:   #8FB36F;
     --c-warn:      #D9AC4F;
@@ -184,7 +191,7 @@
   color-scheme: dark;
   --c-bg: #181816; --c-bg-2: #22221F; --c-bg-dark: #0F0F0E;
   --c-ink: #EDEAE0; --c-ink-2: #A8A59C; --c-ink-3: #8A8880;
-  --c-line: #2E2D29; --c-accent: #D87A56; --c-accent-text: #D87A56;
+  --c-line: #2E2D29; --c-accent: #D87A56; --c-accent-text: #D87A56; --c-btn-line: #BEC9C1;
   /* status도 테마와 함께 강제 — OS 스킴과 강제 테마가 엇갈릴 때 누수 방지 */
   --c-success: #8FB36F; --c-warn: #D9AC4F; --c-error: #D17157; --c-info: #7B9CB3;
 }
@@ -192,6 +199,6 @@
   color-scheme: light;
   --c-bg: #FAF9F6; --c-bg-2: #EEEAE0; --c-bg-dark: #181816;
   --c-ink: #1A1A18; --c-ink-2: #5C5A55; --c-ink-3: #6B6963;
-  --c-line: #E5E1D8; --c-accent: #B85C38; --c-accent-text: #A8502D;
+  --c-line: #E5E1D8; --c-accent: #B85C38; --c-accent-text: #A8502D; --c-btn-line: #475B4F;
   --c-success: #5C7A3E; --c-warn: #B8862B; --c-error: #A8412C; --c-info: #4A6B82;
 }
