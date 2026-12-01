@@ -278,7 +278,7 @@ function numberedLabels(links: FPLink[]): string[] {
     color: var(--c-ink-2);
     background: none;
     border: var(--border);
-    border-radius: var(--r-pill);
+    border-radius: var(--r-btn);
     padding: var(--s-2) var(--s-4);
     cursor: pointer;
   }
@@ -364,18 +364,45 @@ function numberedLabels(links: FPLink[]): string[] {
   .fp-cta { display: grid; gap: var(--s-4); }
   .fp-cta-item { display: grid; justify-items: start; gap: var(--s-2); }
   .fp-cta-note { margin: 0; color: var(--c-ink-2); font-size: var(--fs-sm); line-height: 1.6; word-break: keep-all; max-width: 60ch; }
+  /* studio.soluta 보조 버튼: 한 화면에 작품마다 놓이므로 면을 채우지 않고 테두리와 글자색으로 구분한다.
+     테두리만 모스(--c-btn-line), 글자는 페이지 액센트를 그대로 쓴다 */
   .fp-cta-btn {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0 var(--s-4);
-    border-radius: var(--r-pill);
-    background: var(--c-ink);
-    color: var(--c-bg);
-    font-size: var(--fs-sm);
+    justify-content: center;
+    min-block-size: var(--tap-min);
+    padding-inline: var(--btn-pad-inline);
+    border: 1px solid var(--c-btn-line);
+    border-radius: var(--r-btn);
+    background: var(--c-bg-2);
+    color: var(--c-accent-text);
+    font-family: var(--f-body);
+    font-size: var(--fs-btn);
     font-weight: var(--w-medium);
+    line-height: 1;
+    letter-spacing: var(--ls-ko);
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      background var(--t) var(--ease),
+      border-color var(--t) var(--ease),
+      color var(--t) var(--ease);
   }
-  .fp-cta-btn:hover { background: var(--c-accent); color: var(--c-bg); opacity: 1; }
+  .fp-cta-btn:hover { background: var(--c-btn-line); color: var(--c-bg); opacity: 1; }
+  .fp-cta-btn:active { transform: translateY(1px); }
+  @media (prefers-reduced-motion: reduce) {
+    .fp-cta-btn:active { transform: none; }
+  }
+  /* 버튼은 32px로 보이고, 손가락으로 누르는 화면에서는 보이지 않는 위아래 여백으로 누르는 영역을 44px까지 넓힌다 */
+  @media (pointer: coarse) {
+    .fp-cta-btn { position: relative; }
+    .fp-cta-btn::after {
+      content: "";
+      position: absolute;
+      inset: calc((var(--tap-min) - var(--tap-target)) / 2) 0;
+    }
+  }
 
   /* 진행 과정 · 완성 결과: 같은 크기 칸에 통째로 보여 주는 격자. 영상만 한 줄 전체를 쓴다 */
   .fp-gallery {
