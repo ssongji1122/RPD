@@ -1370,18 +1370,6 @@ window.RPDFinalProjects = {
           "note": "아카이브 북 웹페이지 — 표지에서 수선 기록을 골라 들어가는 시작 화면입니다"
         },
         {
-          "label": "Website 2",
-          "url": "https://incandescent-empanada-ba4297.netlify.app/",
-          "kind": "Website",
-          "note": "아카이브 웹페이지 — 기원, AI 실험 기록, 디자인 변화, 모델링, 표면, 움직임, 최종 결과를 기록 형식으로 정리했습니다"
-        },
-        {
-          "label": "Website 3",
-          "url": "https://incredible-moxie-54ed49.netlify.app/",
-          "kind": "Website",
-          "note": "아카이브 북 웹페이지의 다른 판 — 같은 표지에서 기록으로 들어갑니다"
-        },
-        {
           "label": "Behance 1",
           "url": "https://www.behance.net/gallery/250915905/MATI-42ARCHIVE",
           "kind": "Behance",
