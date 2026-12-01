@@ -2,12 +2,29 @@
 // 써야 제목·개수가 화면마다 달라지지 않는다. 규칙 문서: docs/final-projects-rules.md
 import type { FPLink, FPMedia, FPNote, FPProject } from './finalProjects';
 import { FP_EXCLUDE } from './fpCuration';
+import { FP_STAGE, type FPStage } from './fpStages';
 
 const CURATION_ROOT = 'assets/final-projects/';
 
 // 로더가 src 앞에 배포 base(/RPD/)를 붙이므로 큐레이션 키는 데이터 원형으로 되돌려 대조한다.
 export const curationKey = (src: string) => src.slice(src.indexOf(CURATION_ROOT));
-export const isExcluded = (m: FPMedia) => FP_EXCLUDE.has(curationKey(m.src));
+export const isExcluded = (m: FPMedia) => {
+  const key = curationKey(m.src);
+  return FP_EXCLUDE.has(key) || FP_STAGE[key] === 'exclude';
+};
+
+export type FPShownStage = Exclude<FPStage, 'exclude'>;
+/** 작품 상세에서 보여 줄 단계. 판정이 없으면 과정 캡처는 「AI와 만들어 가는 과정」, 나머지는 「최종」. */
+export const stageOf = (m: FPMedia): FPShownStage => {
+  const s = FP_STAGE[curationKey(m.src)];
+  if (s && s !== 'exclude') return s;
+  return m.role === 'process' ? 'ai-making' : 'final';
+};
+export const STAGE_ORDER: readonly { key: FPShownStage; label: string }[] = [
+  { key: 'ideation', label: '아이디에이션' },
+  { key: 'ai-making', label: 'AI와 만들어 가는 과정' },
+  { key: 'final', label: '최종' },
+];
 
 /** 작품명이 확인된 작품은 작품명, 아니면 익명 코드(Project NN). */
 export const displayTitle = (p: FPProject) => p.workTitle ?? p.title;
