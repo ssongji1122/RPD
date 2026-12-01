@@ -68,9 +68,9 @@ const isPrimaryLink = (l: FPLink) => PRIMARY_KINDS.has(kindOf(l));
 const primaryHref = linkHref;
 const primaryLabel = (l: FPLink) => {
   const k = kindOf(l);
-  if (k === '발표 자료') return '발표 자료 바로 가기';
-  if (k === 'Behance') return 'Behance 바로 가기';
-  return '웹사이트 바로 가기';
+  if (k === '발표 자료') return '발표 자료';
+  if (k === 'Behance') return 'Behance';
+  return '웹사이트';
 };
 // 같은 문구의 버튼이 2개 이상일 때만 그 문구 안에서 1, 2…를 붙인다.
 function numberedLabels(links: FPLink[]): string[] {
@@ -365,7 +365,7 @@ function numberedLabels(links: FPLink[]): string[] {
   .fp-cta-item { display: grid; justify-items: start; gap: var(--s-2); }
   .fp-cta-note { margin: 0; color: var(--c-ink-2); font-size: var(--fs-sm); line-height: 1.6; word-break: keep-all; max-width: 60ch; }
   /* studio.soluta 보조 버튼: 한 화면에 작품마다 놓이므로 면을 채우지 않고 테두리와 글자색으로 구분한다.
-     테두리만 모스(--c-btn-line), 글자는 페이지 액센트를 그대로 쓴다 */
+     면은 비우고 테두리와 글자를 모스(--c-btn-line)로 맞춘다 (2026-12-01 대표 결정) */
   .fp-cta-btn {
     box-sizing: border-box;
     display: inline-flex;
@@ -375,8 +375,8 @@ function numberedLabels(links: FPLink[]): string[] {
     padding-inline: var(--btn-pad-inline);
     border: 1px solid var(--c-btn-line);
     border-radius: var(--r-btn);
-    background: var(--c-bg-2);
-    color: var(--c-accent-text);
+    background: transparent;
+    color: var(--c-btn-line);
     font-family: var(--f-body);
     font-size: var(--fs-btn);
     font-weight: var(--w-medium);
@@ -389,7 +389,7 @@ function numberedLabels(links: FPLink[]): string[] {
       border-color var(--t) var(--ease),
       color var(--t) var(--ease);
   }
-  .fp-cta-btn:hover { background: var(--c-btn-line); color: var(--c-bg); opacity: 1; }
+  .fp-cta-btn:hover { text-decoration: underline; text-underline-offset: 0.2em; opacity: 1; }
   .fp-cta-btn:active { transform: translateY(1px); }
   @media (prefers-reduced-motion: reduce) {
     .fp-cta-btn:active { transform: none; }
